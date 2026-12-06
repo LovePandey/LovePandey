@@ -12,7 +12,7 @@ Then I put LLMs where language is the product and keep them away from the arithm
 
 **Start here**
 
-[**fpa-ai-toolkit**](https://github.com/LovePandey/fpa-ai-toolkit): month-end FP&A with LLMs, built so the numbers can't be made up. Variance engine, GL anomaly detection, forecasting with a backtest, and Claude commentary behind a numeric grounding check that rejects any figure the pipeline didn't compute. 30 tests, CI, runs offline in under a minute. The [architecture note](https://github.com/LovePandey/fpa-ai-toolkit/blob/main/docs/architecture.md) explains the design decisions and what each one costs.
+[**fpa-ai-toolkit**](https://github.com/LovePandey/finance-ai-portfolio): month-end FP&A with LLMs, built so the numbers can't be made up. Variance engine, GL anomaly detection, forecasting with a backtest, and Claude commentary behind a numeric grounding check that rejects any figure the pipeline didn't compute. 30 tests, CI, runs offline in under a minute. The [architecture note](https://github.com/LovePandey/finance-ai-portfolio/blob/main/docs/architecture.md) explains the design decisions and what each one costs.
 
 **Stack**
 
