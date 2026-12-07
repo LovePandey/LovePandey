@@ -12,7 +12,11 @@ Then I put LLMs where language is the product and keep them away from the arithm
 
 **Start here**
 
-[**fpa-ai-toolkit**](https://github.com/LovePandey/finance-ai-portfolio): month-end FP&A with LLMs, built so the numbers can't be made up. Variance engine, GL anomaly detection, forecasting with a backtest, and Claude commentary behind a numeric grounding check that rejects any figure the pipeline didn't compute. 30 tests, CI, runs offline in under a minute. The [architecture note](https://github.com/LovePandey/finance-ai-portfolio/blob/main/docs/architecture.md) explains the design decisions and what each one costs.
+Two repos, one platform, built on the same fictional 9-entity group so they plug into each other:
+
+[**kestrel-finance-dbt**](https://github.com/LovePandey/finance-ai-portfolio-New): the data layer. Seven local charts of accounts (SKR04, PCG, OMFP, PGC, Swiss KMU, Dutch RGS, UK) and three ledger formats into one tested group P&L, on dbt with DuckDB locally and Snowflake in production. Effective-dated CoA mapping, FX per IAS 21, intercompany elimination and reconciliation, an enforced contract on the mart, and Snowflake RBAC, row access policies and cost monitoring. A clean build ends with two warnings, and both are real close findings.
+
+[**fpa-ai-toolkit**](https://github.com/LovePandey/finance-ai-portfolio): the AI layer on top. Variance engine, GL anomaly detection, forecasting with a backtest, and Claude commentary behind a numeric grounding check that rejects any figure the pipeline didn't compute. 30 tests, runs offline in under a minute. The [architecture note](https://github.com/LovePandey/finance-ai-portfolio/blob/main/docs/architecture.md) explains each design decision and what it costs.
 
 **Stack**
 
