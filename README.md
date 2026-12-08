@@ -48,7 +48,7 @@ Six repos built on one fictional 9-entity group, so each layer feeds the next an
 |---|---|
 | **Snowflake** | Medallion model for group finance; RBAC with least-privilege roles, row access policies, resource monitors and cost tracking |
 | **Databricks** | Lakeflow pipelines with Auto CDC and expectations as close controls; Unity Catalog row filters; metric views for governed KPIs; Genie; `ai_classify` |
-| **Microsoft Fabric & Power BI** | Power BI Premium group P&L reporting; Microsoft Fabric |
+| **Microsoft Fabric & Power BI** | Fabric lakehouses and semantic models; Power BI Premium group P&L reporting |
 | **dbt** | GL models, data contracts and unit tests; one codebase deployed to Snowflake and DuckDB |
 | **Finance systems** | LucaNet consolidation, DATEV, intercompany elimination and reconciliation, IAS 21 FX translation, multi-GAAP chart-of-accounts mapping (SKR04, PCG, OMFP, PGC) |
 | **AI engineering** | MCP servers with role-based row security and SQL guards; eval harnesses with SQL ground truth, grounding and leak checks; numeric guardrails on LLM commentary; LLM gateway routing and model-tier benchmarks; Claude API and agent skills |
