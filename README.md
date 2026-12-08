@@ -20,7 +20,7 @@ Senior FP&A Data & AI Architect at IDnow. I build finance data platforms and the
 
 ### What I do
 
-I own group P&L forecasting for 9 legal entities and the platform underneath it: DATEV ledgers into LucaNet consolidation, a Snowflake medallion model with dbt GL models, Power BI Premium on top, and an FP&A copilot on Claude. I lead a team of three and report at CFO level.
+I own group P&L forecasting for 9 legal entities and the platform underneath it: DATEV ledgers into LucaNet consolidation, a Snowflake medallion model with dbt GL models, Power BI Premium on top, and an FP&A copilot on Claude.
 
 In 2026 I rebuilt the group chart of accounts: 534 accounts across 9 entities and 6 accounting standards, with DATEV, French PCG and Romanian OMFP crosswalks. I remapped five years of actuals and wrote the Python bridge file that Accounting, FP&A, Commercial and Product now share.
 
