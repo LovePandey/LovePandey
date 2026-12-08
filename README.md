@@ -10,15 +10,18 @@ I take finance data nobody trusts and make it boring. The 2026 example: one grou
 
 Then I put LLMs where language is the product and keep them away from the arithmetic. Every figure comes from code; the model writes; a test checks the model didn't invent anything.
 
-**Start here**
+**Start here: the Kestrel platform**
 
-Three repos, one platform, built on the same fictional 9-entity group so they plug into each other:
+Six repos built on one fictional 9-entity group, so each layer feeds the next and the numbers agree across all of them. The data is synthetic; the problems are the ones I deal with at work.
 
-[**kestrel-finance-dbt**](https://github.com/LovePandey/finance-ai-portfolio-New): the data layer on dbt and Snowflake. Seven local charts of accounts (SKR04, PCG, OMFP, PGC, Swiss KMU, Dutch RGS, UK) and three ledger formats into one tested group P&L. Effective-dated CoA mapping, FX per IAS 21, intercompany elimination and reconciliation, an enforced contract on the mart, and Snowflake RBAC, row access policies and cost monitoring. A clean build ends with two warnings, and both are real close findings.
-
-[**kestrel-lakehouse**](https://github.com/LovePandey/coursera-test): the same platform on Databricks. Lakeflow pipeline with Auto Loader, Auto CDC for re-delivered extracts and expectations as close controls; Unity Catalog row filters; a metric view for governed KPIs; a Genie agent; and `ai_classify` proposing group mappings for new local accounts. The finance rules are plain PySpark, tested locally, and a parity test holds them to the dbt build to the cent.
-
-[**fpa-ai-toolkit**](https://github.com/LovePandey/finance-ai-portfolio): the AI layer on top. Variance engine, GL anomaly detection, forecasting with a backtest, and Claude commentary behind a numeric grounding check that rejects any figure the pipeline didn't compute. 30 tests, runs offline in under a minute. The [architecture note](https://github.com/LovePandey/finance-ai-portfolio/blob/main/docs/architecture.md) explains each design decision and what it costs.
+| Repo | Layer | What to look at |
+|---|---|---|
+| [**kestrel-finance-dbt**](https://github.com/LovePandey/finance-ai-portfolio-New) | Data, dbt + Snowflake | Seven local charts of accounts (SKR04, PCG, OMFP, PGC, KMU, RGS, UK) into one tested group P&L. Effective-dated mapping, IAS 21 FX, intercompany elimination, contracts, Snowflake RBAC and row access policies. A clean build ends with two warnings, and both are real close findings |
+| [**kestrel-lakehouse**](https://github.com/LovePandey/coursera-test) | Data, Databricks | The same rules as a Lakeflow pipeline with Auto CDC, expectations as close controls, Unity Catalog row filters, a metric view, Genie and `ai_classify` for new account mappings. A parity test holds it to the dbt build to the cent |
+| [**kestrel-finance-agent**](https://github.com/LovePandey/kestrel-finance-agent) | AI, MCP + Claude | An MCP server exposing the P&L as governed tools, row-level security by construction, a two-layer SQL guard, audit log, and a 25-question eval harness that checks numbers, grounding, refusals and leaks |
+| [**kestrel-forecasting**](https://github.com/LovePandey/kestrel-forecasting) | ML | Hierarchical rolling forecast (90 series, EBITDA coherent at every level), one-off cleaning, a global gradient-boosting model, reconciliation and a 10-origin backtest. Beats the budget on group EBITDA, 3.2% error against 7.1%, and says where it doesn't |
+| [**kestrel-finops**](https://github.com/LovePandey/kestrel-finops) | FinOps | SQL on FOCUS billing data: showback, cost per transaction against the P&L, anomalies, drift, Savings Plan sizing, and a month-end cloud accrual that gets within 0.15% of the invoice |
+| [**fpa-ai-toolkit**](https://github.com/LovePandey/finance-ai-portfolio) | AI, commentary | Variance, GL anomalies and Claude commentary behind a numeric grounding check that rejects any figure the pipeline didn't compute |
 
 **Stack**
 
@@ -26,10 +29,10 @@ Three repos, one platform, built on the same fictional 9-entity group so they pl
 |---|---|
 | Data platform | Snowflake, dbt, DuckDB, SQL, medallion modelling |
 | Finance systems | LucaNet, DATEV, group consolidation, multi-GAAP CoA mapping |
-| Python | pandas, scikit-learn, Streamlit, pytest |
-| AI | Claude API, LangGraph, RAG (FAISS), agent chains, eval harnesses, LLM guardrails |
+| Python & ML | pandas, PySpark, scikit-learn, statsmodels, MLflow, pytest |
+| AI | Claude API, MCP servers, agent evals, LLM guardrails, LangGraph, RAG (FAISS) |
 | Reporting | Power BI, Tableau, Qlik |
-| Also | Databricks (Bronze→Gold pipelines, Genie agents), AWS |
+| Also | Databricks (Lakeflow, Unity Catalog, Genie), FinOps on AWS (FOCUS) |
 
 **Certifications**: Certified Claude AI Architect (2026) · Claude 101 and Claude in Action (Anthropic) · DevOps on AWS · Agile Practitioner
 
