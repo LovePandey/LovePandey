@@ -1,6 +1,6 @@
 <h2>Love Pandey</h2>
 
-Senior FP&A Data & AI Architect at IDnow. I build finance data platforms and the AI tools that run on them.
+Senior Data & AI Architect at IDnow. I build finance data platforms and the AI tools that run on them.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-lovepandey--fpa-0A66C2)](https://www.linkedin.com/in/lovepandey-fpa)
 ![Location](https://img.shields.io/badge/based%20in-Germany-555)
